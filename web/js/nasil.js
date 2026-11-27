@@ -19,22 +19,22 @@
     const sy = (y) => H - B - (y / ymax) * (H - T - B);
     let g = "";
     for (let x = 0; x <= xmax; x += 5) {
-      g += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${T}" y2="${H - B}" stroke="#e2dacb"/>`;
-      g += `<text x="${sx(x)}" y="${H - B + 22}" text-anchor="middle" font-size="14" fill="#4a5752">%${x}</text>`;
+      g += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${T}" y2="${H - B}" style="stroke:var(--line)"/>`;
+      g += `<text x="${sx(x)}" y="${H - B + 22}" text-anchor="middle" font-size="14" style="fill:var(--mute)">%${x}</text>`;
     }
     for (let y = 0; y <= ymax; y += 20) {
-      g += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" stroke="#e2dacb"/>`;
-      g += `<text x="${L - 10}" y="${sy(y) + 5}" text-anchor="end" font-size="14" fill="#4a5752">${y} t</text>`;
+      g += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" style="stroke:var(--line)"/>`;
+      g += `<text x="${L - 10}" y="${sy(y) + 5}" text-anchor="end" font-size="14" style="fill:var(--mute)">${y} t</text>`;
     }
-    g += `<text x="${(L + W - R) / 2}" y="${H - 12}" text-anchor="middle" font-size="14" fill="#1e3a33">Servis edilen yemeklerin tükenen payı (ek pişirme sonrası)</text>`;
-    g += `<text x="18" y="${(T + H - B) / 2}" text-anchor="middle" font-size="14" fill="#1e3a33" transform="rotate(-90 18 ${(T + H - B) / 2})">Üretim fazlası (ton)</text>`;
-    g += `<polyline fill="none" stroke="#1e3a33" stroke-width="3" points="${pts.map((p) => `${sx(p.x)},${sy(p.y)}`).join(" ")}"/>`;
+    g += `<text x="${(L + W - R) / 2}" y="${H - 12}" text-anchor="middle" font-size="14" style="fill:var(--ink)">Servis edilen yemeklerin tükenen payı (ek pişirme sonrası)</text>`;
+    g += `<text x="18" y="${(T + H - B) / 2}" text-anchor="middle" font-size="14" style="fill:var(--ink)" transform="rotate(-90 18 ${(T + H - B) / 2})">Üretim fazlası (ton)</text>`;
+    g += `<polyline fill="none" style="stroke:var(--ink)" stroke-width="3" points="${pts.map((p) => `${sx(p.x)},${sy(p.y)}`).join(" ")}"/>`;
     pts.forEach((p) => {
-      g += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="7" fill="#1e3a33"><title>Risk ayarı %${nf0.format(p.r * 100)}: ${nf.format(p.y)} t atık, tükenen yemek payı %${nf.format(p.x)}</title></circle>`;
-      g += `<text x="${sx(p.x) + 10}" y="${sy(p.y) - 10}" font-size="13" fill="#1e3a33">%${nf0.format(p.r * 100)}</text>`;
+      g += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="7" style="fill:var(--ink)"><title>Risk ayarı %${nf0.format(p.r * 100)}: ${nf.format(p.y)} t atık, tükenen yemek payı %${nf.format(p.x)}</title></circle>`;
+      g += `<text x="${sx(p.x) + 10}" y="${sy(p.y) - 10}" font-size="13" style="fill:var(--ink)">%${nf0.format(p.r * 100)}</text>`;
     });
-    g += `<circle cx="${sx(chef.x)}" cy="${sy(chef.y)}" r="10" fill="#a94e27"><title>Simüle şef: ${nf.format(chef.y)} t atık, tükenen yemek payı %${nf.format(chef.x)}</title></circle>`;
-    g += `<text x="${sx(chef.x) + 14}" y="${sy(chef.y) + 5}" font-size="14" font-weight="700" fill="#a94e27">Klasik plan</text>`;
+    g += `<circle cx="${sx(chef.x)}" cy="${sy(chef.y)}" r="10" style="fill:var(--accent)"><title>Simüle şef: ${nf.format(chef.y)} t atık, tükenen yemek payı %${nf.format(chef.x)}</title></circle>`;
+    g += `<text x="${sx(chef.x) + 14}" y="${sy(chef.y) + 5}" font-size="14" font-weight="700" style="fill:var(--accent-text)">Klasik plan</text>`;
     document.getElementById("risk-chart").innerHTML =
       `<svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend"><span class="lg-model">Model; etiket: hedeflenen risk (talebin önerilen toplam miktarı aşma olasılığı)</span><span class="lg-chef">Simüle şefin klasik planı</span></div>`;
 

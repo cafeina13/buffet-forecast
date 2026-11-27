@@ -5,172 +5,253 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrayCast</title>
 <meta name="description" content="Her şey dahil büfelerde her yemekten ne kadar pişirileceğini tahmin eden yapay zekâ. Prototip; yarı sentetik veri.">
+<meta name="theme-color" content="#1b1d1e">
+<script src="js/site-config.js"></script>
+<script src="js/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a33'/%3E%3Cpath d='M7 20h18M9 20a7 7 0 0 1 14 0' stroke='%23eba27c' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1d1e'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%23f3f4f2' stroke-width='2.4'/%3E%3Crect x='9' y='16' width='14' height='4' fill='%23cf2a1f'/%3E%3C/svg%3E">
 </head>
 <body data-page-title="Büfe üretim tahmini">
 
-<div class="synthetic-banner" role="note">YARI SENTETİK VERİ · Prototip · Ölçüm sonucu değildir</div>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./" data-product-name>TrayCast</a>
-    <nav class="nav" aria-label="Bölümler">
-      <a href="#cozum">Çözüm</a>
-      <a href="#yapay-zeka">Yapay zekâ</a>
-      <a href="#iletisim">İletişim</a>
-      <a href="nasil.html">Nasıl çalışır</a>
-      <a href="demo.html" class="nav-cta">Şefin ekranı</a>
-    </nav>
-  </div>
-</header>
+<div class="top" data-top>
+  <div class="synthetic-banner" role="note"><b>Yarı sentetik veri.</b> Prototip; ölçüm sonucu değildir.</div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i></span><span data-product-name>TrayCast</span></a>
+      <nav class="nav" aria-label="Bölümler">
+        <a href="#cozum">Çözüm</a>
+        <a href="#yapay-zeka">Yapay zekâ</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="nasil.html">Nasıl çalışır</a>
+        <a href="demo.html" class="nav-cta">Şefin ekranı</a>
+      </nav>
+    </div>
+  </header>
+</div>
 
 <main>
 
-<section class="dark hero">
-  <div class="wrap">
-    <p class="eyebrow">Bİ’DÜŞÜNSEN BULURSUN 2026 · YAPAY ZEKÂ İLE SÜRDÜRÜLEBİLİR GELECEĞİ TASARLA</p>
-    <h1 data-product-name>TrayCast</h1>
-    <p class="lead">Her şey dahil büfelerde her yemekten ne kadar pişirileceğini tahmin eden yapay zekâ.</p>
-    <hr>
-    <p class="tagline">Daha az pişir, büfe yine de boş kalmasın.</p>
-    <p class="hero-problem">Ele aldığımız sorun: her şey dahil büfelerde üretim “büfe boş kalmasın” kaygısıyla şefin deneyimine göre planlandığında fazlası çöpe gidebilir. <span data-product-name>TrayCast</span>, her yemek için ne kadar pişirileceğini tahmin eder ve tazeleme saatlerini bir kuralla önerir; şef, talebin önerilen toplam miktarı aşması için kabul ettiği riski tüm yemekler için tek bir ayarla seçer.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="demo.html">Şefin ekranını deneyin</a>
-      <a class="btn btn-ghost" href="#cozum">Nasıl işler?</a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker" data-reveal>Bi’Düşünsen Bulursun 2026: Yapay zekâ ile sürdürülebilir geleceği tasarla</p>
+      <h1 class="hero-title" data-split>Daha az pişir. Büfe yine de boş kalmasın.</h1>
+      <p class="hero-lead" data-reveal><span data-product-name>TrayCast</span>, her şey dahil büfelerde her yemekten ne kadar pişirileceğini tahmin eden yapay zekâ.</p>
+      <p class="hero-problem" data-reveal>Üretim “büfe boş kalmasın” kaygısıyla şefin deneyimine göre planlandığında fazlası çöpe gidebilir. <span data-product-name>TrayCast</span> her yemek için miktarı ve tazeleme saatlerini önerir; şef, her yemek için kabul ettiği bitme riskini tek bir ayarla seçer.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn-primary" href="demo.html"><span>Şefin ekranını deneyin</span></a>
+        <a class="btn btn-ghost" href="#cozum"><span>Nasıl işler?</span></a>
+      </div>
+      <p class="hero-target" data-reveal>Hedef: Antalya’daki her şey dahil resort oteller.</p>
     </div>
-    <p class="note" style="margin-top:28px">Hedef: Antalya’daki her şey dahil resort oteller.</p>
+
+    <figure class="live" id="live" aria-labelledby="live-cap" data-reveal>
+      <div class="live-top">
+        <div>
+          <p class="live-title">Akşam servisi</p>
+          <p class="live-date">Cumartesi 29 Haziran, kurgusal demo otel</p>
+        </div>
+        <span class="tag">Maç gecesi</span>
+      </div>
+      <div class="live-stats">
+        <div><p class="live-label">Saat</p><p class="live-big" data-clock>21:30</p></div>
+        <div><p class="live-label">Gelen misafir</p><p class="live-big"><span data-guests>568</span><small> / 568</small></p></div>
+        <div><p class="live-label">Bitme riski</p><p class="live-big">%10 <small>yemek başına</small></p></div>
+      </div>
+      <div class="live-arrivals" aria-hidden="true" data-arrivals>
+        <span style="--h:78"></span><span style="--h:96"></span><span style="--h:100"></span><span style="--h:87"></span><span style="--h:64"></span><span style="--h:40"></span><span style="--h:26"></span><span style="--h:33"></span><span style="--h:40"></span><span style="--h:21"></span>
+      </div>
+      <ul class="live-dishes">
+        <li data-dish data-unit="L" data-total="49.5" data-events="0:20,30:10,60:10">
+          <div class="ld-head"><span class="ld-name">Mercimek çorbası</span><span class="ld-qty"><b data-placed>40</b> / 49,5 L</span></div>
+          <div class="ld-bar"><i class="ld-fill" style="--f:.808"></i></div>
+          <p class="ld-note">İlk 20 L; 19:30 ve 20:00’de +10; yedek 9,5</p>
+        </li>
+        <li data-dish data-unit="tepsi" data-total="4.5" data-events="0:2,30:1,75:1">
+          <div class="ld-head"><span class="ld-name">Hünkâr beğendi</span><span class="ld-qty"><b data-placed>4</b> / 4,5 tepsi</span></div>
+          <div class="ld-bar"><i class="ld-fill" style="--f:.889"></i></div>
+          <p class="ld-note">İlk 2 tepsi; 19:30 ve 20:15’te +1; yedek 0,5</p>
+        </li>
+        <li data-dish data-unit="tepsi" data-total="7.5" data-events="0:3,15:1.5,45:1.5,120:1.5">
+          <div class="ld-head"><span class="ld-name">Tavuk şiş</span><span class="ld-qty"><b data-placed>7,5</b> / 7,5 tepsi</span></div>
+          <div class="ld-bar"><i class="ld-fill" style="--f:1"></i></div>
+          <p class="ld-note">İlk 3 tepsi; 19:15, 19:45 ve 21:00’de +1,5</p>
+        </li>
+        <li data-dish data-unit="tepsi" data-total="8" data-events="0:4,30:2,105:2">
+          <div class="ld-head"><span class="ld-name">Izgara levrek</span><span class="ld-qty"><b data-placed>8</b> / 8 tepsi</span></div>
+          <div class="ld-bar"><i class="ld-fill" style="--f:1"></i></div>
+          <p class="ld-note">İlk 4 tepsi; 19:30 ve 20:45’te +2</p>
+        </li>
+      </ul>
+      <div class="live-foot">
+        <p class="live-event" data-event aria-hidden="true">Servis bitti: tazelemeler tamam.</p>
+        <button type="button" class="live-play" data-play aria-pressed="false" hidden>Duraklat</button>
+      </div>
+      <figcaption id="live-cap" class="live-cap">Şefin ekranından: 29 Haziran akşamı için modelin önerisi, servis boyunca oynatılıyor. Çubuk, büfeye konan miktarın önerilen toplama oranı.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="cozum">
+<section id="cozum" class="section">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">ÇÖZÜM</p>
-      <h2>Bir servis <span data-product-name>TrayCast</span> ile nasıl işler?</h2>
+      <h2 data-reveal="mask">Bir servis <span data-product-name>TrayCast</span> ile nasıl işler?</h2>
     </div>
-    <div class="grid grid-4">
-      <div class="card">
-        <p class="step">1 · SERVİSTEN ÖNCE</p>
+    <ol class="steps" data-steps>
+      <li data-reveal>
+        <p class="step-when">Servisten önce</p>
         <h3>Üretim planı</h3>
-        <p class="muted">Şef her yemek için önerilen miktarı ve beklenen aralığı tablette görür. İsterse birkaç dokunuşla düzeltir; son karar her zaman şefin.</p>
-      </div>
-      <div class="card">
-        <p class="step">2 · SERVİS SIRASINDA</p>
+        <p>Şef her yemek için önerilen miktarı ve beklenen aralığı tablette görür. İsterse birkaç dokunuşla düzeltir; son karar her zaman şefin.</p>
+      </li>
+      <li data-reveal>
+        <p class="step-when">Servis sırasında</p>
         <h3>Servis içi tazeleme</h3>
-        <p class="muted">Misafir geliş profiline göre hangi tepsinin ne zaman tazeleneceği bir kuralla önerilir: az ve sık üretim. Tepsi biterse tek dokunuşla kaydedilir.</p>
-      </div>
-      <div class="card">
-        <p class="step">3 · SERVİS SONRASI</p>
+        <p>Misafir geliş profiline göre hangi tepsinin ne zaman tazeleneceği bir kuralla önerilir: az ve sık üretim. Tepsi biterse tek dokunuşla kaydedilir.</p>
+      </li>
+      <li data-reveal>
+        <p class="step-when">Servis sonrası</p>
         <h3>Artanları ölçme</h3>
-        <p class="muted">Artanlar tartılır veya fotoğraflanır (ölçüm yöntemi karar aşamasında). Pilotta bu ölçümler modele geri dönecek; bu döngü henüz kurulmadı.</p>
-      </div>
-      <div class="card">
-        <p class="step">4 · AY SONUNDA</p>
+        <p>Artanlar tartılır veya fotoğraflanır (ölçüm yöntemi karar aşamasında). Pilotta bu ölçümler modele geri dönecek; bu döngü henüz kurulmadı.</p>
+        <span class="pill">Pilotta</span>
+      </li>
+      <li data-reveal>
+        <p class="step-when">Ay sonunda</p>
         <h3>Otomatik rapor</h3>
-        <p class="muted">Pilotta: ilk haftalarda ölçülen başlangıç atığına göre önlenen atık (kg), maliyeti (TL), CO₂ eşdeğeri [1] ve tükenme oranları raporlanır. Demodaki sezon raporu ise modelin ekranda seçilen risk ayarındaki planını simüle şefin sabit planıyla karşılaştırır; tükenme oranları eşit değildir, yan yana gösterilir.</p>
-      </div>
-    </div>
-    <div class="callout two">
+        <p>İlk haftalarda ölçülen başlangıç atığına göre önlenen atık (kg), maliyeti (TL), CO₂ eşdeğeri [1] ve tükenme oranları raporlanır.</p>
+        <span class="pill">Pilotta</span>
+        <details class="more">
+          <summary>Demodaki rapor farkı</summary>
+          <p>Demodaki sezon raporu ise modelin ekranda seçilen risk ayarındaki planını simüle şefin sabit planıyla karşılaştırır; tükenme oranları eşit değildir, yan yana gösterilir.</p>
+        </details>
+      </li>
+    </ol>
+    <div class="split-note" data-reveal>
       <p><b>Ekran için ek donanım gerekmez:</b> otelin mevcut tableti veya telefonu yeter.</p>
-      <p><b>Ama ölçüm gerekir:</b> artanlar mutfak terazisiyle ya da fotoğrafla ölçülecek; pilotta model de tasarruf hesabı da bu ölçümden beslenecek (prototipte artanlar ±%3 tartı hatasıyla simüle edildi ama model ve rapor bu ölçümü kullanmıyor; tüketimin hatasız bilindiği varsayıldı).</p>
+      <div>
+        <p><b>Ama ölçüm gerekir:</b> artanlar mutfak terazisiyle ya da fotoğrafla ölçülecek; pilotta model de tasarruf hesabı da bu ölçümden beslenecek.</p>
+        <details class="more">
+          <summary>Prototipte ölçüm</summary>
+          <p>Prototipte artanlar ±%3 tartı hatasıyla simüle edildi ama model ve rapor bu ölçümü kullanmıyor; tüketimin hatasız bilindiği varsayıldı.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="yapay-zeka">
+<section id="yapay-zeka" class="section section-alt">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">YAPAY ZEKÂ</p>
-      <h2>Üç parça, açıklanabilir öneriler</h2>
-      <p class="lead">İki eğitilen model ve bir yemek benzerliği ölçüsü birlikte çalışır.</p>
+      <h2 data-reveal="mask">Üç parça, açıklanabilir öneriler</h2>
+      <p class="lead" data-reveal>İki eğitilen model ve bir yemek benzerliği ölçüsü birlikte çalışır.</p>
     </div>
-    <div class="flow">
-      <div class="flow-inputs">
-        <div class="card">
-          <p class="step">YEMEK BENZERLİĞİ</p>
+    <div class="story" data-story>
+      <div class="story-visual" aria-hidden="true">
+        <div class="pipe">
+          <div class="pipe-in">
+            <span class="node" data-node="0">Yemek vektörü</span>
+            <span class="node" data-node="1">Misafir modeli</span>
+          </div>
+          <span class="pipe-link"></span>
+          <span class="node" data-node="2">Tüketim modeli</span>
+          <span class="pipe-link"></span>
+          <span class="node node-out" data-node="3">Şefin ekranı</span>
+        </div>
+      </div>
+      <div class="story-steps">
+        <article class="story-step" data-step="0">
+          <p class="step-when">Yemek benzerliği</p>
           <h3>Yemek vektörü</h3>
-          <p class="muted">Yemeğin adı ve malzemeleri, Türkçe cümle benzerliği için eğitilmiş hazır bir dil modeliyle (BERTurk) vektöre çevriliyor. Bu prototipte model benzer yemeklerin tüketim ortalamasını neredeyse kullanmıyor; vektörün kendisi küçük bir girdi.</p>
-        </div>
-        <div class="card">
-          <p class="step">EĞİTİLEN MODEL 1</p>
+          <p>Yemeğin adı ve malzemeleri, Türkçe cümle benzerliği için eğitilmiş hazır bir dil modeliyle (BERTurk) vektöre çevriliyor.</p>
+          <details class="more"><summary>Sınırları</summary><p>Bu prototipte model benzer yemeklerin tüketim ortalamasını neredeyse kullanmıyor; vektörün kendisi küçük bir girdi.</p></details>
+        </article>
+        <article class="story-step" data-step="1">
+          <p class="step-when">Eğitilen model 1</p>
           <h3>Misafir modeli</h3>
-          <p class="muted">Ön büro kayıtlarından (tur, a la carte, geç gelen ve erken ayrılan misafir sayıları) öğünde otelde kaç kişi olduğu bir kuralla hesaplanır; model bunların ne kadarının büfeye geleceğini öğrenir. Otelde kalan, gelen ve ayrılan misafir sayıları gerçek bir resortun rezervasyonlarından [5]; model maç, tema gecesi ve kongre etkilerini zayıf da olsa öğrendi. Kazancın çoğu kuraldan geliyor, ama katılım da aynı kuralla üretildiği için bu kazanç döngüsel, gerçek veride sınanacak.</p>
-        </div>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="card">
-        <p class="step">EĞİTİLEN MODEL 2</p>
-        <h3>Tüketim modeli</h3>
-        <p class="muted">Her yemek için olası tüketimin aralığı (LightGBM, quantile hedefi). Tükenen servislerde gözlenen tüketim, tükenme saatine göre yukarı ölçeklenir (en fazla 2 kat); yarı sentetik testte sık tükenen yemeklerde küçük bir iyileşme görüldü (%84,6 → %86,2, 363 yemek servisi; ipucu, kanıt değil).</p>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="card output">
-        <p class="step">ŞEFİN EKRANI</p>
-        <h3>Miktar ve gerekçe</h3>
-        <p>Seçilen riske göre miktar, kuralla tazeleme saatleri ve kısa bir Türkçe gerekçe; örneğin 29 Haziran 2024’teki Almanya–Danimarka maçı akşamı mercimek çorbası için: “568 misafir bekleniyor; bu yemeğin bu öğündeki talebi şimdiye kadar 100 misafir başına ortalama 8,6 kg (tükenen servisler düzeltilerek); sıcak hava (36 °C) talebi azaltıyor (ılık bir güne göre −%21).” Hava etkisi yalnızca büyükse ve yemek kataloğundaki beklenen yönle (ekip varsayımı) aynıysa yazılır; simüle edilen yemek talebi de aynı varsayımla üretildiği için bu süzgeç pilotta gerçek veriyle yeniden sınanmalı.</p>
+          <p>Ön büro kayıtlarından öğünde otelde kaç kişi olduğu bir kuralla hesaplanır; model bunların ne kadarının büfeye geleceğini öğrenir.</p>
+          <details class="more"><summary>Ayrıntı ve sınırları</summary><p>Kurala giren kayıtlar: tur, a la carte, geç gelen ve erken ayrılan misafir sayıları. Otelde kalan, gelen ve ayrılan misafir sayıları gerçek bir resortun rezervasyonlarından [5]; model maç, tema gecesi ve kongre etkilerini zayıf da olsa öğrendi. Kazancın çoğu kuraldan geliyor, ama katılım da aynı kuralla üretildiği için bu kazanç döngüsel, gerçek veride sınanacak.</p></details>
+        </article>
+        <article class="story-step" data-step="2">
+          <p class="step-when">Eğitilen model 2</p>
+          <h3>Tüketim modeli</h3>
+          <p>Her yemek için olası tüketimin aralığı (LightGBM, quantile hedefi).</p>
+          <details class="more"><summary>Tükenen servisler</summary><p>Tükenen servislerde gözlenen tüketim, tükenme saatine göre yukarı ölçeklenir (en fazla 2 kat); yarı sentetik testte sık tükenen yemeklerde küçük bir iyileşme görüldü (%84,6 → %86,2, 363 yemek servisi; ipucu, kanıt değil).</p></details>
+        </article>
+        <article class="story-step" data-step="3">
+          <p class="step-when">Şefin ekranı</p>
+          <h3>Miktar ve gerekçe</h3>
+          <p>Seçilen riske göre miktar, kuralla tazeleme saatleri ve kısa bir Türkçe gerekçe. Örneğin 29 Haziran 2024’teki Almanya–Danimarka maçı akşamı mercimek çorbası için:</p>
+          <blockquote class="reason" data-type>568 misafir bekleniyor; bu yemeğin bu öğündeki talebi şimdiye kadar 100 misafir başına ortalama 8,6 kg (tükenen servisler düzeltilerek); sıcak hava (36 °C) talebi azaltıyor (ılık bir güne göre −%21).</blockquote>
+          <details class="more"><summary>Hava etkisi ne zaman yazılır?</summary><p>Hava etkisi yalnızca büyükse ve yemek kataloğundaki beklenen yönle (ekip varsayımı) aynıysa yazılır; simüle edilen yemek talebi de aynı varsayımla üretildiği için bu süzgeç pilotta gerçek veriyle yeniden sınanmalı.</p></details>
+        </article>
       </div>
     </div>
-    <div class="callout">
+    <div class="measure" data-reveal>
       <p><b>Başarı ölçütü:</b> aynı tükenen yemek oranında (servis edilen yemeklerin tükenen payı) şefin kendi planından ne kadar daha az atık. Yalnızca modelin hiç görmediği haftalarda, gerçek otel verisiyle ölçülecek. (Demodaki sezon raporu ise ekranda seçilen risk ayarını şefin sabit planıyla karşılaştırır; tükenme oranları orada yan yana gösterilir.)</p>
-      <p class="small muted">Türkiye’de öncül çalışmalar var: her şey dahil sistemde yiyecek-içecek miktarlarının yapay sinir ağlarıyla tahmini üzerine, Alanya’da uygulanmış bir doktora tezi [2]; yemekhane talebinin XGBoost, LSTM ve Prophet ile tahmin edildiği ve israfın %6,2 azaltılabileceğinin hesaplandığı bir yüksek lisans tezi [3]; yemekhane talebinde karar ağaçlarıyla R² 0,83’e varan doğruluk [4].</p>
+      <details class="more">
+        <summary>Türkiye’deki öncül çalışmalar</summary>
+        <p>Her şey dahil sistemde yiyecek-içecek miktarlarının yapay sinir ağlarıyla tahmini üzerine, Alanya’da uygulanmış bir doktora tezi [2]; yemekhane talebinin XGBoost, LSTM ve Prophet ile tahmin edildiği ve israfın %6,2 azaltılabileceğinin hesaplandığı bir yüksek lisans tezi [3]; yemekhane talebinde karar ağaçlarıyla R² 0,83’e varan doğruluk [4].</p>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="dark" id="demo">
+<section class="section inverse" id="demo">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">CANLI DEMO</p>
-      <h2>Şefin ekranını kendiniz deneyin</h2>
-      <p class="lead">Gün ve öğünü seçin, hedeflenen riski değiştirin, “bu akşam maç var” deyin: iki model tarayıcınızda anında yeniden hesaplar. Her yemek için miktar, aralık, tazeleme saati ve kısa bir Türkçe gerekçe.</p>
+      <h2 data-reveal="mask">Şefin ekranını kendiniz deneyin</h2>
+      <p class="lead" data-reveal>Gün ve öğünü seçin, riski değiştirin, “bu akşam maç var” deyin: iki model tarayıcınızda anında yeniden hesaplar. Her yemek için miktar, aralık, tazeleme saati ve kısa bir Türkçe gerekçe.</p>
     </div>
-    <div class="hero-actions" style="margin-top:0">
-      <a class="btn btn-primary" href="demo.html">Şefin ekranını açın</a>
-      <a class="btn btn-ghost" href="nasil.html">Grafiklerle nasıl çalışır</a>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn-primary" href="demo.html"><span>Şefin ekranını açın</span></a>
+      <a class="btn btn-ghost" href="nasil.html"><span>Grafiklerle nasıl çalışır</span></a>
     </div>
-    <div class="prototype-note" style="background:var(--green-2);border-color:var(--clay-light);margin-top:32px">
-      <p class="eyebrow">PROTOTİP HAKKINDA</p>
-      <h3>Bu prototip yarı sentetik veriyle çalışıyor</h3>
+  </div>
+  <div class="ticker" aria-label="29 Haziran akşamı için önerilen miktarlar, risk %10">
+    <div class="ticker-track">
+      <ul>
+        <li>Mercimek çorbası <b>49,5 L</b></li><li>Yayla çorbası <b>26 L</b></li><li>Hünkâr beğendi <b>4,5 tepsi</b></li><li>Izgara köfte <b>8 tepsi</b></li><li>Kuzu tandır <b>6 tepsi</b></li><li>Fırın tavuk but <b>9 tepsi</b></li><li>Tavuk şiş <b>7,5 tepsi</b></li><li>Izgara levrek <b>8 tepsi</b></li><li>Izgara sebze <b>7 tepsi</b></li><li>Patates kızartması <b>10,5 tepsi</b></li><li>Ratatouille <b>3,5 tepsi</b></li><li>Zeytinyağlı taze fasulye <b>4,5 tepsi</b></li><li>Spagetti bolonez <b>8 tepsi</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <details class="more more-panel" data-reveal>
+      <summary>Prototip hakkında: bu prototip yarı sentetik veriyle çalışıyor</summary>
       <p>Henüz bir pilot otelden verimiz yok. Prototipte gerçek olan girdiler: otelde kalan, gelen ve ayrılan misafir sayıları ile çocuk payı, Portekiz’deki bir resort otelin kamuya açık, anonim rezervasyon kayıtlarından [5]; Antalya’nın gerçek günlük sıcaklıkları [6]; Türkiye, Almanya ve İngiltere’nin Euro 2016 ve Euro 2024’teki gerçek akşam maçları [7]. Yemek talebi, tur ve a la carte rezervasyonları ve milliyet karışımı hâlâ varsayımlarla simüle ediliyor. Bu varsayımların çoğu ekip varsayımı; öğün, çocuk ve ilk öğün etkilerinin yönü tabak atığı bulgularından [1], sıcaklığın önemli bir etken olduğu bir yemekhane çalışmasından [3] (yönü değil, önemi) esinlendi; CO₂ katsayısı doğrudan bir kaynaktan [1]. Bu bir doğruluk kanıtı değildir: simüle edilen kısımda model, veriyi üretenin varsayımlarını geri öğrenir. Doğruluk rakamları yalnızca gerçek otel verisinden ve ayrılmış haftalardan hesaplanacak.</p>
+    </details>
+  </div>
+</section>
+
+<section id="ekip" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-reveal="mask">Ekip ve iş bölümü</h2>
+    </div>
+    <div class="team">
+      <div class="team-card" data-reveal><h3>Proje lideri ve sözcü</h3><p class="muted">Proje yönetimi ve takvim, genel tasarım, şef görüşmeleri, jüri sunumu</p><p class="name">Samet DEMİR</p></div>
+      <div class="team-card" data-reveal><h3>Veri ve model</h3><p class="muted">Tahmin modelleri, sentetik veri, geriye dönük test</p><p class="name">Ahmet Ali ULUKÖSE</p></div>
+      <div class="team-card" data-reveal><h3>Yazılım ve ürün</h3><p class="muted">Şef ekranı, ölçüm kaydı (tartı ve kamera), web demosu</p><p class="name">Hilal ELİKARA</p></div>
+      <div class="team-card" data-reveal><h3>Sürdürülebilir mutfak ve operasyon</h3><p class="muted">Mutfak süreçleri, ölçüm düzeni, CO₂ hesabı, mevzuat</p><p class="name">Emine Ceren ALPER</p></div>
     </div>
   </div>
 </section>
 
-<section id="ekip">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">EKİP</p>
-      <h2>Ekip ve iş bölümü</h2>
+<section id="iletisim" class="section accent">
+  <div class="wrap contact">
+    <div>
+      <h2 data-reveal="mask">Pilot otel arıyoruz</h2>
+      <p class="lead" data-reveal>Bir otel mutfağında çalışıyorsanız ya da geçmiş sezon üretim ve artan kayıtlarınızı paylaşabilecekseniz bize yazın.</p>
     </div>
-    <div class="grid grid-2 team-grid">
-      <div class="card team-card"><h3>Proje lideri ve sözcü</h3><p class="muted">Proje yönetimi ve takvim, genel tasarım, şef görüşmeleri, jüri sunumu</p><p class="name">Samet DEMİR</p></div>
-      <div class="card team-card"><h3>Veri ve model</h3><p class="muted">Tahmin modelleri, sentetik veri, geriye dönük test</p><p class="name">Ahmet Ali ULUKÖSE</p></div>
-      <div class="card team-card"><h3>Yazılım ve ürün</h3><p class="muted">Şef ekranı, ölçüm kaydı (tartı ve kamera), web demosu</p><p class="name">Hilal ELİKARA</p></div>
-      <div class="card team-card"><h3>Sürdürülebilir mutfak ve operasyon</h3><p class="muted">Mutfak süreçleri, ölçüm düzeni, CO₂ hesabı, mevzuat</p><p class="name">Emine Ceren ALPER</p></div>
-    </div>
+    <p class="contact-mail" data-reveal><a href="mailto:smtdmiiir@gmail.com" data-contact-email>smtdmiiir@gmail.com</a></p>
   </div>
 </section>
 
-<section id="iletisim" class="accent">
+<section class="section sources" id="kaynaklar">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">İLETİŞİM</p>
-      <h2>Pilot otel arıyoruz</h2>
-      <p class="lead">Bir otel mutfağında çalışıyorsanız ya da geçmiş sezon üretim ve artan kayıtlarınızı paylaşabilecekseniz bize yazın.</p>
-    </div>
-    <p style="font-size:22px"><a href="mailto:smtdmiiir@gmail.com" style="color:var(--on-dark);font-weight:700">smtdmiiir@gmail.com</a></p>
-  </div>
-</section>
-
-<section class="sources" id="kaynaklar">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">KAYNAKLAR</p>
-      <h2>Kaynakça</h2>
+      <h2 data-reveal="mask">Kaynakça</h2>
     </div>
     <ol>
       <li><a href="https://doi.org/10.1016/j.annale.2021.100010" rel="noopener">Juvan, E., Grün, B., Zabukovec Baruca, P., Dolnicar, S. (2021). Drivers of plate waste at buffets: A comprehensive conceptual model based on observational data and staff insights. Annals of Tourism Research Empirical Insights, 2(1), 100010.</a> <span>(şefin ekranındaki sezon raporundaki CO₂ katsayısı: 1 kg gıda atığı ≈ 1,9 kg CO₂ eşdeğeri, BIO Intelligence 2010 aktarımıyla)</span></li>
@@ -188,13 +269,14 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><b>YARI SENTETİK VERİ · Prototip · Ölçüm sonucu değildir</b></p>
+    <p><b>Yarı sentetik veri.</b> Prototip; ölçüm sonucu değildir.</p>
     <p>Bu sitedeki demo ve grafikler yarı sentetik veriyle üretilmiştir: misafir akışı, hava ve maçlar gerçek kaynaklardan, yemek talebi simülasyondan. Demo otel kurgusaldır.</p>
     <p><span data-product-name>TrayCast</span> · 2026</p>
   </div>
 </footer>
 
-<script src="js/site-config.js"></script>
 <script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/hero-live.js"></script>
 </body>
 </html>

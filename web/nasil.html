@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrayCast · Nasıl çalışır</title>
 <meta name="description" content="Modelin mantığı: risk ve atık eğrisi, misafir tahmini, yemek benzerlik listesi. Sentetik veri.">
+<meta name="theme-color" content="#1b1d1e">
+<script src="js/site-config.js"></script>
+<script src="js/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/charts.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a33'/%3E%3Cpath d='M7 20h18M9 20a7 7 0 0 1 14 0' stroke='%23eba27c' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1d1e'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%23f3f4f2' stroke-width='2.4'/%3E%3Crect x='9' y='16' width='14' height='4' fill='%23cf2a1f'/%3E%3C/svg%3E">
 </head>
 <body data-page-title="Nasıl çalışır">
 
-<div class="synthetic-banner" role="note">YARI SENTETİK VERİ · Prototip · Ölçüm sonucu değildir</div>
-
+<div class="top" data-top>
+<div class="synthetic-banner" role="note"><b>Yarı sentetik veri.</b> Prototip; ölçüm sonucu değildir.</div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./" data-product-name>TrayCast</a>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i></span><span data-product-name>TrayCast</span></a>
     <nav class="nav" aria-label="Sayfalar">
       <a href="./">Proje</a>
       <a href="nasil.html" aria-current="page">Nasıl çalışır</a>
@@ -26,6 +29,7 @@
     </nav>
   </div>
 </header>
+</div>
 
 <main>
   <section>
@@ -109,13 +113,13 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><b>YARI SENTETİK VERİ · Prototip · Ölçüm sonucu değildir</b></p>
+    <p><b>Yarı sentetik veri.</b> Prototip; ölçüm sonucu değildir.</p>
     <p>Model kaydı: <span id="record"></span></p>
   </div>
 </footer>
 
-<script src="js/site-config.js"></script>
 <script src="js/site.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/nasil.js"></script>
 </body>
 </html>

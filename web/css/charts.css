@@ -1,4 +1,3 @@
-.page-title { font-size: clamp(36px, 5.5vw, 56px); }
 .chart-card { background: var(--paper); border-radius: var(--radius); padding: 16px; color: var(--ink); }
 .chart-card svg { width: 100%; height: auto; display: block; }
 .chart-card text { font-family: var(--sans); }
@@ -18,4 +17,4 @@
 @media (min-width: 720px) { .neighbour-list { grid-template-columns: 1fr 1fr; } }
 .legend .lg-model::before { background: var(--green); }
 .legend .lg-chef::before, .legend .lg-new::before { background: var(--clay); }
-.legend .lg-dish::before { background: #7a9a8c; }
+.legend .lg-dish::before { background: var(--mute); }
