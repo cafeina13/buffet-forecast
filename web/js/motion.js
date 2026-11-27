@@ -119,12 +119,24 @@
         nd.classList.toggle("now", k === n);
       });
     };
-    setStep(0);
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setStep(Number(e.target.dataset.step)); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    stepEls.forEach((s) => io.observe(s));
+    // The active step is worked out from the scroll position on every frame (not from
+    // observer events), so a fast scroll and a quick reversal can never leave it behind.
+    let current = -1;
+    const pick = () => {
+      const mid = window.innerHeight * 0.5;
+      let best = 0, bestDist = Infinity;
+      stepEls.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best !== current) { current = best; setStep(Number(stepEls[best].dataset.step)); }
+    };
+    pick();
+    let queued = false;
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   });
 
   // The model's explanation types itself out once, when it comes into view.

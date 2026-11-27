@@ -73,7 +73,7 @@ a:hover { color: var(--ink); }
   text-align: center; font-size: 14px; padding: 7px 16px;
 }
 .site-header {
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;
@@ -123,6 +123,7 @@ a:hover { color: var(--ink); }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost::before { background: var(--ink); }
 .btn-ghost:hover { color: var(--bg); }
+.inverse .btn-primary { color: var(--on-accent); } /* beats ".inverse a", which would tint the label */
 .inverse .btn-primary::before { background: var(--inv-ink); }
 .inverse .btn-primary:hover { color: var(--inv-bg); border-color: var(--inv-ink); }
 .inverse .btn-ghost { color: var(--inv-ink); border-color: var(--inv-ink); }
@@ -240,8 +241,13 @@ li.is-refill .ld-fill { background: var(--accent); }
 @keyframes flow { to { background-position: 0 9px; } }
 .story-steps { display: grid; gap: 28px; }
 @media (min-width: 960px) { .story-steps { gap: 0; } .story-step { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; } }
-.story-step { padding-block: 12px; transition: opacity .4s; }
-@media (min-width: 960px) { .motion .story-step:not(.now) { opacity: .35; } }
+/* Every step stays at full colour; the active one is marked by a red bar, not by fading the rest. */
+.story-step { padding-block: 12px; position: relative; }
+@media (min-width: 960px) {
+  .story-step { padding-left: 28px; }
+  .story-step::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 0; background: var(--accent); transform: translateY(-50%); transition: height .45s var(--ease); }
+  .story-step.now::before { height: min(70%, 220px); }
+}
 .story-step h3 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 12px; }
 .story-step > p:not(.step-when) { font-size: 18px; color: var(--mute); max-width: 52ch; }
 .reason { margin-top: 18px; padding: 18px 20px; background: var(--surface); border-left: 4px solid var(--accent); font-size: 17px; line-height: 1.55; max-width: 56ch; min-height: 7.5em; }
@@ -325,10 +331,10 @@ html { scroll-padding-top: calc(var(--top-h, 110px) + 16px); }
 html:not(.motion) .steps li::before { border-color: var(--accent); background: var(--accent); }
 
 /* ---------- scroll reveal (only when motion is allowed; see js/motion.js) ---------- */
-.motion [data-reveal]:not(.in) { opacity: 0; transform: translateY(24px); }
-.motion [data-reveal] { transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
+.motion [data-reveal]:not(.in) { opacity: 0; transform: translateY(16px); }
+.motion [data-reveal] { transition: opacity .55s var(--ease), transform .55s var(--ease); transition-delay: var(--d, 0ms); }
 .motion [data-reveal="mask"]:not(.in) { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); }
-.motion [data-reveal="mask"] { transition: clip-path 1s var(--ease); clip-path: inset(0 0 -10% 0); }
+.motion [data-reveal="mask"] { transition: clip-path .7s var(--ease); clip-path: inset(0 0 -10% 0); }
 
 /* ---------- palette switcher (team only, opened with ?tema) ---------- */
 .theme-panel { position: fixed; right: 16px; bottom: 16px; z-index: 100; width: min(320px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); font-size: 14px; }
