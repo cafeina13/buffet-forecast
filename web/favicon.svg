@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- TrayCast elibelinde mark, small-size version from the logo usage sheet:
+       below 32 px the belly diamond and inner lines drop, the eye and the tray stay. -->
+  <rect width="32" height="32" rx="7" fill="#1E3A33"/>
+  <svg x="2" y="6.5" width="28" height="19" viewBox="0 32 100 66" fill="none">
+    <path d="M32 40 H68 L82 55 L68 70 H32 L18 55 Z" stroke="#F4EFE5" stroke-width="12"/>
+    <path d="M6 80 L12 92 H88 L94 80" stroke="#EBA27C" stroke-width="12"/>
+  </svg>
+</svg>

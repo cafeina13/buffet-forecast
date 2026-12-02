@@ -87,12 +87,18 @@ a:hover { color: var(--ink); }
 .top.is-scrolled .site-header .wrap { min-height: 58px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 24px; letter-spacing: -0.03em; }
 .brand:hover { color: var(--ink); }
-/* The mark: a tray seen from above, its fill rising when the page loads. */
-.brand-mark { width: 30px; height: 22px; border: 2.5px solid currentColor; border-radius: 4px; position: relative; overflow: hidden; }
-.brand-mark i { position: absolute; left: 3px; right: 3px; bottom: 3px; height: 6px; background: var(--accent); transform-origin: bottom; animation: tray-fill 1.4s var(--ease) .2s both; }
-@keyframes tray-fill { from { transform: scaleY(0); } }
-.brand:hover .brand-mark i { animation: tray-refill .8s var(--ease); }
-@keyframes tray-refill { 0% { transform: scaleY(1); } 40% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+/* The mark: elibelinde figure (an eye-shaped body) on a tray, from the TrayCast logo.
+   The figure stays one colour; only the belly diamond and the tray take the accent. */
+.brand-mark { width: 40px; height: 26px; flex: none; overflow: visible; }
+.brand-mark .bm-fig { stroke: currentColor; stroke-width: 6.5; }
+.brand-mark .bm-eye { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+.brand-mark .bm-tray { stroke: var(--accent); stroke-width: 6.5; }
+.motion .brand-mark .bm-tray { stroke-dasharray: 110; animation: tray-draw 1s var(--ease) .15s both; }
+.motion .brand-mark .bm-eye { animation: eye-in .6s var(--ease) .7s both; }
+@keyframes tray-draw { from { stroke-dashoffset: 110; } }
+@keyframes eye-in { from { transform: scale(0) rotate(-90deg); } }
+.motion .brand:hover .brand-mark .bm-eye { animation: eye-pulse .7s var(--ease); }
+@keyframes eye-pulse { 40% { transform: scale(1.45); } }
 
 .nav { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; font-size: 16px; }
 .nav a { color: var(--ink); text-decoration: none; padding: 6px 0; position: relative; }
