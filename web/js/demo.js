@@ -414,11 +414,31 @@
       (outside ? `(eğitim aralığı %${Math.ceil(lo * 100)}–${Math.floor(hi * 100)} dışında; model bu aralığın dışında değişmez) ` : "") +
       // The fully synthetic data could not teach the child effect (no day-to-day variation); say so only there.
       (grounded() ? "" : "Bu sentetik veride çocuk payı mevsimle birlikte düzgün bir eğri izlediği için model etkisini güvenilir öğrenemedi (yemeklerin bir kısmında yönü ters).");
-    // Effective temperature change after keeping it within the training range.
+    // Temperature slider: its ends follow the training range for this day, so the scenario can
+    // never ask the models about a temperature they have not seen (tree models are flat outside it).
     const tx = service.guest_x[gIdx.temperature];
-    const tEff = clamp(tx + state.temp, demo.support.temperature) - tx;
-    document.getElementById("temp-val").textContent = (state.temp > 0 ? "+" : "") + state.temp + " °C" +
-      (Math.abs(tEff - state.temp) >= 0.05 ? ` (etkin: ${tEff >= 0 ? "+" : "−"}${nf.format(Math.abs(tEff))} °C)` : "");
+    const [tLo, tHi] = demo.support.temperature;
+    const tempEl = document.getElementById("temp");
+    // A test day can itself be hotter than any training day; keep 0 selectable then.
+    const minD = Math.min(0, Math.max(-8, Math.ceil(tLo - tx)));
+    const maxD = Math.max(0, Math.min(8, Math.floor(tHi - tx)));
+    tempEl.min = String(minD);
+    tempEl.max = String(maxD);
+    if (state.temp < minD || state.temp > maxD) state.temp = clamp(state.temp, [minD, maxD]);
+    tempEl.value = String(state.temp);
+    // Fill the "why limited" explanation with the ranges from the data, so it stays true after retraining.
+    const [cLo, cHi] = demo.support.child_share;
+    document.querySelectorAll("[data-limit]").forEach((n) => {
+      n.textContent = { "temp-hi": `${nf.format(tHi)} °C`, "temp-range": `${nf.format(tLo)}–${nf.format(tHi)} °C`,
+        "child-range": `%${Math.ceil(cLo * 100)}–${Math.floor(cHi * 100)}` }[n.dataset.limit];
+    });
+    document.getElementById("temp-note").textContent = tx > tHi + 1e-9 || tx < tLo - 1e-9
+      ? `(bu gün ${nf.format(tx)} °C, modelin gördüğü ${nf.format(tLo)}–${nf.format(tHi)} °C aralığının dışında; model ${nf.format(clamp(tx, [tLo, tHi]))} °C gibi hesaplar)`
+      : `(model ${nf.format(tLo)}–${nf.format(tHi)} °C arasını gördü; ayar bu aralıkta kalır)`;
+    // The slider cannot leave the training range any more, so show the resulting temperature
+    // rather than an "effective" correction.
+    document.getElementById("temp-val").textContent =
+      `${state.temp > 0 ? "+" : state.temp < 0 ? "−" : ""}${Math.abs(state.temp)} °C → ${nf.format(tx + state.temp)} °C`;
     // Effective occupancy change after the 100% cap, in points.
     const occ = service.guest_x[gIdx.occupancy];
     const eff = Math.min(1, Math.max(0.05, occ + state.occ / 100)) - occ;

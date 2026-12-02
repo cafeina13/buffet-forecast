@@ -100,7 +100,7 @@
               <input type="range" id="occ" min="-25" max="25" step="5" value="0">
             </label>
             <label class="slider">
-              <span>Hava sıcaklığı <b id="temp-val"></b> <span class="base">(eğitim verisindeki aralıkta tutulur)</span></span>
+              <span>Hava sıcaklığı <b id="temp-val"></b> <span class="base" id="temp-note"></span></span>
               <input type="range" id="temp" min="-8" max="8" step="1" value="0">
             </label>
             <label class="slider">
@@ -120,6 +120,12 @@
               <span>Bu akşam tema gecesi</span>
             </label>
           </div>
+          <details class="more limits-why">
+            <summary>Neden bazı ayarlar sınırlı?</summary>
+            <p class="small">Modeller karar ağaçlarından oluşur (LightGBM). Bir karar ağacı, eğitimde hiç görmediği bir değer için yeni bir şey hesaplayamaz; en yakın gördüğü değerdeki cevabı tekrarlar. Eğitimdeki en sıcak gün <b data-limit="temp-hi"></b> olduğu için model 40 °C’ye de 45 °C’ye de <span data-limit="temp-hi"></span>’deki cevabın aynısını verir.</p>
+            <p class="small">Yani ayarı bu aralığın dışına açmak ekrandaki sayıyı değiştirir ama tahmini değiştirmez; bu yanıltıcı olurdu. Bu yüzden sıcaklık (<span data-limit="temp-range"></span>) ve çocuk payı (<span data-limit="child-range"></span>) ayarları eğitim verisinde görülen aralıkla sınırlı. Eğitimden daha sıcak bir gün seçildiğinde de model o günü <span data-limit="temp-hi"></span> gibi hesaplar ve ekran bunu söyler.</p>
+            <p class="small">Bu bir modelin değil, verinin sınırı: pilotta Antalya’daki daha sıcak günlerin verisi geldikçe aralık genişler.</p>
+          </details>
           <div class="whatif-foot">
             <button type="button" class="btn-small" id="reset">Sıfırla</button>
             <p class="note">Milliyet karışımı modelde var ama hâlâ simülasyon ve yemeklere etkisi güvenilir öğrenilemedi; kongre etkisi az gün olduğu için zayıf öğrenildi. İkisi de burada gösterilmiyor.</p>
