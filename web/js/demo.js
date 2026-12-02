@@ -528,7 +528,10 @@
         el("h3", { class: "dish-name", text: d.info.name }),
         el("p", { class: "dish-qty" }, [el("b", { text: nf.format(d.finalUnits) }), ` ${u}`]),
         rangeBar(d),
-        el("p", { class: "dish-kg", text: `≈ ${nf.format(d.finalUnits * d.info.kg_per_unit)} kg · beklenen talep genelde ${nf.format(d.lowUnits)}–${nf.format(d.highUnits)} ${u}` }),
+        el("p", { class: "dish-kg" }, [`≈ ${nf.format(d.finalUnits * d.info.kg_per_unit)} kg · beklenen talep genelde ${nf.format(d.lowUnits)}–${nf.format(d.highUnits)} ${u}`,
+          // Say it in words when the red tick sits outside the band, so it never looks like a drawing error.
+          d.finalUnits > d.highUnits ? el("span", { class: "dish-out", text: " · öneri olağan aralığın üstünde (düşük risk)" })
+            : d.finalUnits < d.lowUnits ? el("span", { class: "dish-out", text: " · öneri olağan aralığın altında (yüksek risk)" }) : null]),
         el("p", { class: "dish-label", text: "Servis planı (tahmini)" }),
         refillChips(d),
         el("div", { class: "dish-why" }, [el("p", { class: "dish-label", text: "Neden?" }), el("p", { class: "dish-reason", text: d.reason })]),

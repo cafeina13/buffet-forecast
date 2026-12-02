@@ -124,6 +124,14 @@ section[role="tabpanel"] { padding: 0; }
 .dish-why .dish-label { margin: 0 0 3px; }
 .dish-chef { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); }
 .dish-chef-note { font-size: 13px; font-weight: 400; color: var(--mute); }
+.dish-out { color: var(--accent-text); font-weight: 700; }
+/* Legend for the range bar on every card */
+.range-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 12px; font-size: 13px; color: var(--mute); }
+.range-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.range-legend i { display: inline-block; }
+.range-legend .lg-band { width: 22px; height: 8px; border-radius: 4px; background: var(--accent-soft); }
+.range-legend .lg-tick { width: 3px; height: 14px; border-radius: 2px; background: var(--accent); }
+.range-legend .lg-chef { width: 2px; height: 12px; background: var(--mute); }
 .chef-swatch { display: inline-block; width: 2px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--mute); }
 .dish-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .act {
