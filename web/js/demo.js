@@ -480,12 +480,25 @@
     box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Servis boyunca 15 dakikalık dilimlerde varsayılan misafir gelişi">${bars}</svg>`;
   }
 
-  function refillText(d) {
+  // Pre-service refill estimate as chips: first batch, timed refills, optional reserve.
+  function refillChips(d) {
     const u = d.info.unit;
-    const parts = [`İlk: ${unitText(d.refill.initial, u)}`];
-    d.refill.refills.forEach((f) => parts.push(`+${nf.format(f.units)} ${fmtTime(f.time)}`));
-    if (d.refill.reserve > 0) parts.push(`yedek ${nf.format(d.refill.reserve)} (gerekirse)`);
-    return parts.join(" · ");
+    const items = [el("li", { class: "first", text: `İlk ${unitText(d.refill.initial, u)}` })];
+    d.refill.refills.forEach((f) => items.push(el("li", { text: `${fmtTime(f.time)} +${nf.format(f.units)}` })));
+    if (d.refill.reserve > 0) items.push(el("li", { class: "reserve", text: `yedek ${nf.format(d.refill.reserve)} (gerekirse)` }));
+    return el("ul", { class: "dish-plan", "aria-label": "Servis planı (tahmini)" }, items);
+  }
+
+  // Expected range as a small bar: band = expected demand, red tick = recommendation,
+  // grey mark = the simulated chef's classic plan. The caption under it carries the same in words.
+  function rangeBar(d) {
+    const max = Math.max(d.highUnits, d.finalUnits, d.chefUnits) * 1.1 || 1;
+    const pos = (v) => Math.max(0, Math.min(100, (v / max) * 100)).toFixed(1);
+    return el("div", { class: "dish-range", "aria-hidden": "true" }, [
+      el("span", { class: "rg-band", style: `left:${pos(d.lowUnits)}%;width:${(pos(d.highUnits) - pos(d.lowUnits)).toFixed(1)}%` }),
+      el("span", { class: "rg-chef", style: `left:${pos(d.chefUnits)}%` }),
+      el("span", { class: "rg-tick", style: `left:${pos(d.finalUnits)}%` }),
+    ]);
   }
 
   function renderDishes(service, r) {
@@ -511,10 +524,13 @@
         el("p", { class: "dish-group" }, [GROUPS[d.info.group], d.isNew ? el("span", { class: "badge", text: "YENİ" }) : null]),
         el("h3", { class: "dish-name", text: d.info.name }),
         el("p", { class: "dish-qty" }, [el("b", { text: nf.format(d.finalUnits) }), ` ${u}`]),
-        el("p", { class: "dish-kg muted", text: `≈ ${nf.format(d.finalUnits * d.info.kg_per_unit)} kg · beklenen talep genelde ${nf.format(d.lowUnits)}–${nf.format(d.highUnits)} ${u}` }),
-        el("p", { class: "dish-refill", text: refillText(d) }),
-        el("p", { class: "dish-reason", text: d.reason }),
-        el("p", { class: "dish-chef note", text: `Klasik plan (simüle şef, kayıtlı gün; senaryodan etkilenmez): ${nf.format(d.chefUnits)} ${u}` }),
+        rangeBar(d),
+        el("p", { class: "dish-kg", text: `≈ ${nf.format(d.finalUnits * d.info.kg_per_unit)} kg · beklenen talep genelde ${nf.format(d.lowUnits)}–${nf.format(d.highUnits)} ${u}` }),
+        el("p", { class: "dish-label", text: "Servis planı (tahmini)" }),
+        refillChips(d),
+        el("div", { class: "dish-why" }, [el("p", { class: "dish-label", text: "Neden?" }), el("p", { class: "dish-reason", text: d.reason })]),
+        el("p", { class: "dish-chef" }, [el("span", { class: "chef-swatch", "aria-hidden": "true" }),
+          `Klasik plan: ${nf.format(d.chefUnits)} ${u}`, el("span", { class: "dish-chef-note", text: " (simüle şef, kayıtlı gün; senaryodan etkilenmez)" })]),
         el("div", { class: "dish-actions" }, [
           el("button", { type: "button", class: "act act-ok", "aria-pressed": String(status === "approved"),
             onclick: () => { saveAction(service, d.id, status === "approved" ? null : { status: "approved", units: d.recUnits }); render(); } }, "Onayla"),

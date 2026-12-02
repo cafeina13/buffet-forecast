@@ -98,7 +98,7 @@ section[role="tabpanel"] { padding: 0; }
 @media (min-width: 1040px) { .dish-grid { grid-template-columns: repeat(3, 1fr); } }
 .dish {
   background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius);
-  padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 4px;
 }
 .dish.is-approved { border-color: var(--ink); }
 .dish.is-adjusted { border-color: var(--clay-light); }
@@ -108,11 +108,24 @@ section[role="tabpanel"] { padding: 0; }
 .dish-name { font-family: var(--sans); font-size: 21px; font-weight: 700; }
 .dish-qty { font-size: 20px; }
 .dish-qty b { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
-.dish-kg { font-size: 15px; }
-.dish-refill { font-weight: 700; font-size: 16px; color: var(--ink); }
-.dish-reason { font-size: 15px; color: var(--muted); line-height: 1.45; }
-.dish-chef { margin-top: 2px; }
-.dish-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.dish-kg { font-size: 14px; color: var(--mute); }
+.dish-reason { font-size: 14.5px; color: var(--ink); line-height: 1.45; }
+/* Card sections, each visibly separate: range bar, plan chips, reason box, classic-plan footer */
+.dish-range { position: relative; height: 8px; margin: 12px 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
+.rg-band { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--accent-soft); }
+.rg-tick { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); }
+.rg-chef { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--mute); }
+.dish-label { font-size: 12px; font-weight: 700; color: var(--mute); margin: 16px 0 6px; }
+.dish-plan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dish-plan li { font-size: 14px; font-weight: 700; line-height: 1.3; padding: 3px 9px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, var(--surface)); color: var(--ink); }
+.dish-plan li.first { background: var(--ink); color: var(--surface); }
+.dish-plan li.reserve { background: transparent; border: 1px dashed var(--line); color: var(--mute); font-weight: 500; }
+.dish-why { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+.dish-why .dish-label { margin: 0 0 3px; }
+.dish-chef { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); }
+.dish-chef-note { font-size: 13px; font-weight: 400; color: var(--mute); }
+.chef-swatch { display: inline-block; width: 2px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--mute); }
+.dish-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .act {
   min-height: 48px; min-width: 48px; padding: 0 14px; border-radius: var(--radius); border: 2px solid var(--line); transition: border-color .2s, background-color .2s;
   background: var(--cream); color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
@@ -223,5 +236,5 @@ section[role="tabpanel"] { padding: 0; }
   .risk-bar .risk-more { grid-area: more; }
 }
 @media (min-width: 760px) and (min-height: 620px) {
-  .risk-bar { position: sticky; top: var(--top-h, 110px); z-index: 20; box-shadow: 0 10px 18px -16px color-mix(in srgb, var(--ink) 60%, transparent); }
+  .risk-bar { position: sticky; top: var(--top-h, 110px); z-index: 20; box-shadow: 0 14px 22px -14px color-mix(in srgb, var(--ink) 45%, transparent); }
 }
