@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
+<link rel="preload" href="data/demo.json" as="fetch" crossorigin>
+<link rel="preload" href="data/model-guests.json" as="fetch" crossorigin>
+<link rel="preload" href="data/model-dishes.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/demo.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -41,7 +44,19 @@
       <p class="muted small">Model şu anda tarayıcınızda çalışıyor. Otel kurgusal; misafir akışı gerçek bir resortun anonim rezervasyonlarından, hava ve maç akşamları gerçek (2024), yemek talebi simülasyon. Rakamlar ölçüm sonucu değildir.</p>
     </div>
 
-    <div id="loading" class="loading">Model yükleniyor…</div>
+    <ol class="try" aria-label="Şunu deneyin">
+      <li><b>Bitme riskini kaydırın:</b> yemek miktarları hemen altında anında değişir.</li>
+      <li><b>Başka bir gün seçin:</b> misafir tahmini ve gerekçeler değişir; “maç” işaretli günlere bakın.</li>
+      <li><b>“Senaryoyu değiştirin”i açın:</b> sıcaklığı, doluluğu ya da maçı değiştirip modeli yeniden hesaplatın.</li>
+    </ol>
+
+    <div id="loading" class="loading-skel" role="status">
+      <p class="load-msg"><span class="spinner" aria-hidden="true"></span> Model yükleniyor <span id="load-count">0/3</span></p>
+      <p class="note load-slow" id="load-slow" hidden>Bağlantı yavaş görünüyor; model dosyaları (≈400 KB) birkaç saniye daha sürebilir.</p>
+      <div class="skel skel-chips" aria-hidden="true"></div>
+      <div class="skel skel-panel" aria-hidden="true"></div>
+      <div class="skel-grid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    </div>
     <div id="load-error" class="loading" hidden>Model yüklenemedi. Sayfayı yenileyin.</div>
 
     <div id="app" hidden>
@@ -55,18 +70,6 @@
             <p class="control-label">Öğün</p>
             <div class="segmented" id="meal-seg" role="radiogroup" aria-label="Öğün"></div>
           </div>
-          <div class="control">
-            <p class="ozg-tag">SORU 3 · Ne kadar pişirelim?</p>
-            <p class="control-label">Hedeflenen risk: talebin önerilen toplam miktarı aşması (her yemek için)</p>
-            <div class="risk-slider">
-              <p class="risk-head"><b id="risk-val">%10</b> <span id="risk-effect"></span></p>
-              <div class="risk-track">
-                <input type="range" id="risk" min="5" max="30" step="1" value="10" aria-label="Hedeflenen risk" aria-describedby="risk-effect">
-                <div class="chef-marker" id="chef-marker" aria-hidden="true"><span>Klasik plan</span></div>
-              </div>
-              <div class="risk-scale" aria-hidden="true"><span>%5 · daha güvenli, daha çok atık</span><span>%30 · daha az atık</span></div>
-            </div>
-            <p class="note risk-note">Mutfak gerekirse biraz ek pişirebildiği için yemeğin gerçekten bitme oranı ayardan düşüktür. “Klasik plan” işareti, simüle şefin planının bu ölçüye göre denk düştüğü yerdir. Ayrıntı ve varsayımlar “Sezon raporu”nda.</p>
           </div>
         </div>
       </section>
@@ -130,12 +133,29 @@
         <button role="tab" class="tab" id="tab-report" aria-selected="false" aria-controls="panel-report">Sezon raporu</button>
       </div>
 
+      <section class="risk-bar" id="risk-bar" aria-label="Bitme riski">
+            <p class="ozg-tag">SORU 3 · Ne kadar pişirelim?</p>
+            <p class="control-label">Hedeflenen risk: talebin önerilen toplam miktarı aşması (her yemek için)</p>
+            <div class="risk-slider">
+              <p class="risk-head"><b id="risk-val">%10</b> <span id="risk-effect"></span></p>
+              <div class="risk-track">
+                <input type="range" id="risk" min="5" max="30" step="1" value="10" aria-label="Hedeflenen risk" aria-describedby="risk-effect">
+                <div class="chef-marker" id="chef-marker" aria-hidden="true"><span>Klasik plan</span></div>
+              </div>
+              <div class="risk-scale" aria-hidden="true"><span>%5 · daha güvenli, daha çok atık</span><span>%30 · daha az atık</span></div>
+            </div>
+            <details class="more risk-more"><summary>Bu ayar ne demek?</summary>
+            <p class="note risk-note">Mutfak gerekirse biraz ek pişirebildiği için yemeğin gerçekten bitme oranı ayardan düşüktür. “Klasik plan” işareti, simüle şefin planının bu ölçüye göre denk düştüğü yerdir. Ayrıntı ve varsayımlar “Sezon raporu”nda.</p>
+            </details>
+      </section>
+
       <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
         <div class="ozg-strip">
           <p class="ozg-tag">SORU 2 · Gerçekte ne kadar yenirdi?</p>
-          <p class="small">Bir tepsi biterse <b>Bitti</b>’ye dokunun. Tepsi bitince gerçek talep görünmez: gözlenen tüketim olduğundan düşük kalır. Pilotta bu kayıt, o servisin talebini tükenme saatine göre yukarı düzeltmek için kullanılacak; amaç biten yemeğin her sezon daha az önerilmesini önlemek. Yarı sentetik testte düzeltme, sık tükenen yemeklerde aralığın talebi karşılama oranını biraz artırdı (%84,6’dan %86,2’ye; 363 yemek servisi, kanıt değil ipucu); gerçek etkisi pilotta ölçülecek. Bu demoda kayıt yalnızca tarayıcınızda tutulur.</p>
+          <p class="small">Bir tepsi biterse <b>Bitti</b>’ye dokunun: tepsi bitince gerçek talep görünmez, bu kayıt onu düzeltir.</p>
+          <details class="more"><summary>Nasıl ve ilk sonuç</summary><p class="small">Bir tepsi biterse <b>Bitti</b>’ye dokunun. Tepsi bitince gerçek talep görünmez: gözlenen tüketim olduğundan düşük kalır. Pilotta bu kayıt, o servisin talebini tükenme saatine göre yukarı düzeltmek için kullanılacak; amaç biten yemeğin her sezon daha az önerilmesini önlemek. Yarı sentetik testte düzeltme, sık tükenen yemeklerde aralığın talebi karşılama oranını biraz artırdı (%84,6’dan %86,2’ye; 363 yemek servisi, kanıt değil ipucu); gerçek etkisi pilotta ölçülecek. Bu demoda kayıt yalnızca tarayıcınızda tutulur.</p></details>
         </div>
-        <p class="note plan-note">Gerekçeler: beklenen misafir sayısı ve yemeğin bu öğündeki ortalama talebi. Hava etkisi yalnızca gün 27 °C’den en az 3 °C farklıysa, ılık bir güne göre etki en az %5 ise ve yemek kataloğundaki beklenen yönle (ekip varsayımı; simüle edilen yemek talebi de aynı varsayımla üretildi) aynıysa yazılır; katalogda sıcaklığa belirgin tepkisi olmayan yemeklerde hiç yazılmaz.</p>
+        <details class="more plan-note"><summary>Gerekçeler nasıl yazılıyor?</summary><p class="note">Gerekçeler: beklenen misafir sayısı ve yemeğin bu öğündeki ortalama talebi. Hava etkisi yalnızca gün 27 °C’den en az 3 °C farklıysa, ılık bir güne göre etki en az %5 ise ve yemek kataloğundaki beklenen yönle (ekip varsayımı; simüle edilen yemek talebi de aynı varsayımla üretildi) aynıysa yazılır; katalogda sıcaklığa belirgin tepkisi olmayan yemeklerde hiç yazılmaz.</p></details>
         <div class="dish-grid" id="dish-grid"></div>
       </section>
 

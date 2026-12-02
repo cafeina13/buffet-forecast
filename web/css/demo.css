@@ -183,3 +183,43 @@ section[role="tabpanel"] { padding: 0; }
 .whatif summary { transition: color .2s; }
 .whatif summary:hover { color: var(--accent-text); }
 .guest-panel { border-radius: var(--radius); }
+
+/* "Try this": three things to do first */
+.try { list-style: none; counter-reset: t; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 860px) { .try { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.try li { counter-increment: t; position: relative; padding: 12px 14px 12px 46px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 15px; line-height: 1.45; color: var(--mute); }
+.try li::before { content: counter(t); position: absolute; left: 12px; top: 11px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.try b { color: var(--ink); }
+
+/* Loading: the page's shape appears at once, with a file counter */
+.loading-skel { display: grid; gap: 16px; padding: 8px 0 48px; }
+.load-msg { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+#load-count { color: var(--mute); font-weight: 500; }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.skel { border-radius: var(--radius); background: linear-gradient(90deg, var(--line) 0 40%, color-mix(in srgb, var(--line) 40%, var(--bg)) 50%, var(--line) 60%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; opacity: .7; }
+.skel-chips { height: 64px; max-width: 620px; }
+.skel-panel { height: 220px; }
+.skel-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .skel-grid { grid-template-columns: repeat(3, 1fr); } }
+.skel-grid .skel { height: 200px; }
+@keyframes shimmer { to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .skel { animation: none; } }
+
+/* Risk bar: sits right above the results; pinned under the header on larger screens,
+   so the slider and the quantities it changes are on screen together. */
+.risk-bar { background: var(--bg); padding: 14px 0 6px; margin-bottom: 18px; border-bottom: 1px solid var(--line); display: grid; gap: 2px 40px; }
+.risk-bar .ozg-tag { justify-self: start; margin-bottom: 4px; }
+.risk-bar .control-label { margin-bottom: 0; }
+.risk-bar .risk-more { margin-top: 2px; }
+.risk-bar .risk-more summary { font-size: 14px; min-height: 28px; }
+@media (min-width: 860px) {
+  .risk-bar { grid-template-columns: minmax(240px, 1fr) minmax(380px, 600px); grid-template-areas: "tag slider" "label slider" "more slider"; align-items: start; }
+  .risk-bar .ozg-tag { grid-area: tag; }
+  .risk-bar .control-label { grid-area: label; }
+  .risk-bar .risk-slider { grid-area: slider; max-width: none; }
+  .risk-bar .risk-more { grid-area: more; }
+}
+@media (min-width: 760px) and (min-height: 620px) {
+  .risk-bar { position: sticky; top: var(--top-h, 110px); z-index: 20; box-shadow: 0 10px 18px -16px color-mix(in srgb, var(--ink) 60%, transparent); }
+}

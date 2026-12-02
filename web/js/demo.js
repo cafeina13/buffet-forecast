@@ -672,15 +672,23 @@
 
   // ---------- boot ----------
   async function boot() {
+    // Count files as they arrive, and say so if the connection is slow.
+    const urls = ["data/demo.json", "data/model-guests.json", "data/model-dishes.json"];
+    const count = document.getElementById("load-count");
+    const slow = setTimeout(() => { document.getElementById("load-slow").hidden = false; }, 6000);
+    let loaded = 0;
     try {
-      const [d, g, m] = await Promise.all(["data/demo.json", "data/model-guests.json", "data/model-dishes.json"]
-        .map((u) => fetch(u).then((res) => { if (!res.ok) throw new Error(u); return res.json(); })));
+      const [d, g, m] = await Promise.all(urls.map((u) => fetch(u)
+        .then((res) => { if (!res.ok) throw new Error(u); return res.json(); })
+        .then((json) => { loaded += 1; count.textContent = `${loaded}/${urls.length}`; return json; })));
       demo = d; G = g; D = m;
     } catch (e) {
+      clearTimeout(slow);
       document.getElementById("loading").hidden = true;
       document.getElementById("load-error").hidden = false;
       return;
     }
+    clearTimeout(slow);
     gIdx = Object.fromEntries(G.features.map((f, i) => [f, i]));
     dIdx = Object.fromEntries(D.features.map((f, i) => [f, i]));
     demo.dates = [...new Set(demo.services.map((s) => s.date))].sort();
