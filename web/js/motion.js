@@ -15,7 +15,10 @@
     const measure = () => root.style.setProperty("--top-h", top.offsetHeight + "px");
     onScroll(); measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
+    // The header shrinks once the page scrolls; re-measure whenever its size changes, or
+    // anything pinned under it (the demo's risk bar) would leave a gap.
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(top);
+    else window.addEventListener("resize", measure);
     if (document.fonts) document.fonts.ready.then(measure);
   }
 

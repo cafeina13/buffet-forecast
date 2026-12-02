@@ -72,8 +72,9 @@ a:hover { color: var(--ink); }
   background: var(--banner-bg); color: var(--banner-ink);
   text-align: center; font-size: 14px; padding: 7px 16px;
 }
+/* The header takes the card colour, so it never blends into the page background. */
 .site-header {
-  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;
