@@ -483,7 +483,7 @@
   // Pre-service refill estimate as chips: first batch, timed refills, optional reserve.
   function refillChips(d) {
     const u = d.info.unit;
-    const items = [el("li", { class: "first", text: `İlk ${unitText(d.refill.initial, u)}` })];
+    const items = [el("li", { class: "first", text: `Açılışta ${unitText(d.refill.initial, u)}` })];
     d.refill.refills.forEach((f) => items.push(el("li", { text: `${fmtTime(f.time)} +${nf.format(f.units)}` })));
     if (d.refill.reserve > 0) items.push(el("li", { class: "reserve", text: `yedek ${nf.format(d.refill.reserve)} (gerekirse)` }));
     return el("ul", { class: "dish-plan", "aria-label": "Servis planı (tahmini)" }, items);
