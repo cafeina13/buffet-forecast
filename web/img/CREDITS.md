@@ -5,7 +5,7 @@ Links were built from the original file names; open each one to confirm before r
 
 | File | Photographer | Source | License |
 |---|---|---|---|
-| buffet-band-wide.webp, buffet-band-tall.webp | Natasha Yannice | https://www.pexels.com/photo/39621982/ | Pexels License |
+| buffet-band-1600.webp, buffet-band-2560.webp, buffet-band-tall.webp | Pexels user "naimbic" | https://www.pexels.com/photo/2291367/ | Pexels License |
 | step-prep.webp | Alexey Demidov | https://unsplash.com/photos/juvGHgA3g5o | Unsplash License |
 | step-line.webp | Jace Ulloa | https://unsplash.com/photos/LN1oRcjxyMY | Unsplash License |
 | step-scale.webp | Pexels user "free-preset-in-bio" | https://www.pexels.com/photo/39816970/ | Pexels License |
