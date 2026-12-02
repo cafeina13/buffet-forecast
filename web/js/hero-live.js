@@ -67,7 +67,7 @@
         }
       });
     });
-    if (fired.length) say(`Şimdi tazele: ${fired.join(", ")}`);
+    if (fired.length) say(`Tahmini tazeleme: ${fired.join(", ")}`);
   }
 
   function reset() {

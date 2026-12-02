@@ -561,7 +561,7 @@
       });
     });
     next.sort((a, b) => a.f.time - b.f.time);
-    if (!due.length) nowList.appendChild(el("li", { class: "live-empty", text: "Şu an tazelenecek tepsi yok." }));
+    if (!due.length) nowList.appendChild(el("li", { class: "live-empty", text: "Bu saat için hazırlanacak tepsi yok." }));
     due.forEach(({ d, f }) => nowList.appendChild(el("li", { class: "live-item" }, [
       el("span", { class: "live-qty", text: `+${nf.format(f.units)} ${d.info.unit}` }),
       el("span", { text: d.info.name }),
@@ -574,7 +574,7 @@
       el("span", { class: "live-time", text: fmtTime(f.time) }),
       el("span", { text: `${d.info.name} +${nf.format(f.units)} ${d.info.unit}` }),
     ])));
-    if (!next.length) nextList.appendChild(el("li", { class: "live-empty", text: "Bu servis için başka tazeleme planlanmadı." }));
+    if (!next.length) nextList.appendChild(el("li", { class: "live-empty", text: "Bu servis için başka hazırlık tahmin edilmedi." }));
     const sold = r.dishes.filter((d) => d.action && d.action.status === "soldout");
     if (sold.length) {
       nowList.appendChild(el("li", { class: "live-sold", text:
