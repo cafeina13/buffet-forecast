@@ -4,7 +4,7 @@
 
 :root {
   /* Fallback palette (B) for the moment before js/theme.js runs or if it fails. */
-  --bg: #f3f4f2; --bg-alt: #ffffff; --surface: #ffffff; --ink: #1b1d1e; --mute: #5a6064; --line: #d7dbd8;
+  --bg: #e8eae6; --bg-alt: #ffffff; --surface: #ffffff; --ink: #1b1d1e; --mute: #5a6064; --line: #cfd3cf;
   --accent: #cf2a1f; --on-accent: #ffffff; --accent-text: #c0271d; --accent-soft: #f6d0cb;
   --inv-bg: #1b1d1e; --inv-surface: #26292b; --inv-ink: #f3f4f2; --inv-mute: #b5bbb8; --inv-line: #3b3f41; --accent-inv: #ff7d70;
   --banner-bg: #1b1d1e; --banner-ink: #f3f4f2;
@@ -275,8 +275,8 @@ li.is-refill .ld-fill { background: var(--accent); }
 /* Team */
 .team { display: grid; gap: 2px; background: var(--line); border: 1px solid var(--line); }
 @media (min-width: 720px) { .team { grid-template-columns: 1fr 1fr; } }
-.team-card { background: var(--bg); padding: 28px; display: grid; gap: 8px; align-content: start; transition: background-color .3s; }
-.team-card:hover { background: var(--surface); }
+.team-card { background: var(--surface); padding: 28px; display: grid; gap: 8px; align-content: start; transition: background-color .3s; }
+.team-card:hover { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 .team-card .name { font-weight: 900; font-size: 20px; color: var(--accent-text); margin-top: 6px; }
 
 /* Contact */

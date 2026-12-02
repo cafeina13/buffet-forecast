@@ -19,7 +19,7 @@
   const PALETTES = {
     b: {
       label: "B: siyah + termal kırmızı",
-      bg: "#f3f4f2", "bg-alt": "#ffffff", surface: "#ffffff", ink: "#1b1d1e", mute: "#5a6064", line: "#d7dbd8",
+      bg: "#e8eae6", "bg-alt": "#ffffff", surface: "#ffffff", ink: "#1b1d1e", mute: "#5a6064", line: "#cfd3cf",
       accent: "#cf2a1f", "on-accent": "#ffffff", "accent-text": "#c0271d", "accent-soft": "#f6d0cb",
       "inv-bg": "#1b1d1e", "inv-surface": "#26292b", "inv-ink": "#f3f4f2", "inv-mute": "#b5bbb8", "inv-line": "#3b3f41", "accent-inv": "#ff7d70",
       "banner-bg": "#1b1d1e", "banner-ink": "#f3f4f2",
