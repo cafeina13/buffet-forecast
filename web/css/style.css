@@ -339,7 +339,9 @@ main > section:not(.hero):not(.section) { padding-block: clamp(56px, 7vw, 96px);
    background-attachment: fixed) so it also works on iPhone. Without motion: a normal photo. */
 .band-window { position: absolute; inset: 0; z-index: -1; clip-path: inset(0); }
 .band-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.95); }
-.motion .band-img { position: fixed; height: 100vh; }
+.motion .band-img { position: fixed; height: 100vh; height: 100lvh; } /* lvh: no jump when a phone's address bar hides */
+/* The band photo is pre-blurred in the file (img/buffet-band-*.webp): it hides the counter's
+   stains and keeps the panel readable, at no rendering cost. */
 .band-panel { max-width: 700px; padding: clamp(24px, 3vw, 40px); border-radius: 6px; border: 1px solid color-mix(in srgb, var(--surface) 55%, transparent);
   background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
   box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .6); }
