@@ -491,8 +491,11 @@
 
   // Expected range as a small bar: band = expected demand, red tick = recommendation,
   // grey mark = the simulated chef's classic plan. The caption under it carries the same in words.
+  // The scale depends only on the range and the classic plan, which the risk slider does not
+  // change, so sliding moves the red tick and nothing else. Headroom past the range leaves room
+  // for low risk settings, where the recommendation goes above the usual range.
   function rangeBar(d) {
-    const max = Math.max(d.highUnits, d.finalUnits, d.chefUnits) * 1.1 || 1;
+    const max = Math.max(d.highUnits * 1.3, d.chefUnits * 1.1) || 1;
     const pos = (v) => Math.max(0, Math.min(100, (v / max) * 100)).toFixed(1);
     return el("div", { class: "dish-range", "aria-hidden": "true" }, [
       el("span", { class: "rg-band", style: `left:${pos(d.lowUnits)}%;width:${(pos(d.highUnits) - pos(d.lowUnits)).toFixed(1)}%` }),
