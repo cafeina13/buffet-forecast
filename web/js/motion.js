@@ -142,6 +142,24 @@
     window.addEventListener("resize", onScroll);
   });
 
+  // Photo band: the photo drifts a little slower than the page (subtle parallax).
+  const parallax = [...document.querySelectorAll("[data-parallax]")];
+  if (motion && parallax.length) {
+    let queued = false;
+    const drift = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      parallax.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const progress = (r.top + r.height / 2 - vh / 2) / vh;   // -1 … 1 while on screen
+        img.style.setProperty("--py", (progress * -50).toFixed(1) + "px");
+      });
+    };
+    drift();
+    window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(drift); } }, { passive: true });
+  }
+
   // The model's explanation types itself out once, when it comes into view.
   document.querySelectorAll("[data-type]").forEach((el) => {
     if (!motion || !("IntersectionObserver" in window)) return;

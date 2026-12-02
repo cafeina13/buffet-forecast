@@ -1,0 +1,13 @@
+# Photo credits
+
+All photos are used under free licenses that allow commercial use without payment.
+Links were built from the original file names; open each one to confirm before relying on it.
+
+| File | Photographer | Source | License |
+|---|---|---|---|
+| buffet-band-2000.webp, buffet-band-1100.webp | Edwin Petrus | https://unsplash.com/photos/Ri2dPW_kP0k | Unsplash License |
+| step-prep.webp | Alexey Demidov | https://unsplash.com/photos/juvGHgA3g5o | Unsplash License |
+| step-line.webp | Jace Ulloa | https://unsplash.com/photos/LN1oRcjxyMY | Unsplash License |
+| step-scale.webp | Pexels user "free-preset-in-bio" | https://www.pexels.com/photo/39816970/ | Pexels License |
+
+Cropped and converted to WebP for the site (ffmpeg). Unsplash+ photos are paid and must not be used.
