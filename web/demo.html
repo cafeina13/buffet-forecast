@@ -56,7 +56,7 @@
             <div class="segmented" id="meal-seg" role="radiogroup" aria-label="Öğün"></div>
           </div>
           <div class="control">
-            <p class="ozg-tag">ÖZGÜNLÜK 3 · Ne kadar pişirelim?</p>
+            <p class="ozg-tag">SORU 3 · Ne kadar pişirelim?</p>
             <p class="control-label">Hedeflenen risk: talebin önerilen toplam miktarı aşması (her yemek için)</p>
             <div class="risk-slider">
               <p class="risk-head"><b id="risk-val">%10</b> <span id="risk-effect"></span></p>
@@ -73,7 +73,7 @@
 
       <section class="guest-panel" aria-live="polite">
         <div class="guest-main">
-          <p class="ozg-tag on-dark">ÖZGÜNLÜK 1 · Kaç kişi gelecek?</p>
+          <p class="ozg-tag on-dark">SORU 1 · Kaç kişi gelecek?</p>
           <p class="control-label">Beklenen misafir</p>
           <p class="guest-number" id="guest-number">–</p>
           <p class="muted" id="guest-range"></p>
@@ -132,7 +132,7 @@
 
       <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
         <div class="ozg-strip">
-          <p class="ozg-tag">ÖZGÜNLÜK 2 · Gerçekte ne kadar yenirdi?</p>
+          <p class="ozg-tag">SORU 2 · Gerçekte ne kadar yenirdi?</p>
           <p class="small">Bir tepsi biterse <b>Bitti</b>’ye dokunun. Tepsi bitince gerçek talep görünmez: gözlenen tüketim olduğundan düşük kalır. Pilotta bu kayıt, o servisin talebini tükenme saatine göre yukarı düzeltmek için kullanılacak; amaç biten yemeğin her sezon daha az önerilmesini önlemek. Yarı sentetik testte düzeltme, sık tükenen yemeklerde aralığın talebi karşılama oranını biraz artırdı (%84,6’dan %86,2’ye; 363 yemek servisi, kanıt değil ipucu); gerçek etkisi pilotta ölçülecek. Bu demoda kayıt yalnızca tarayıcınızda tutulur.</p>
         </div>
         <p class="note plan-note">Gerekçeler: beklenen misafir sayısı ve yemeğin bu öğündeki ortalama talebi. Hava etkisi yalnızca gün 27 °C’den en az 3 °C farklıysa, ılık bir güne göre etki en az %5 ise ve yemek kataloğundaki beklenen yönle (ekip varsayımı; simüle edilen yemek talebi de aynı varsayımla üretildi) aynıysa yazılır; katalogda sıcaklığa belirgin tepkisi olmayan yemeklerde hiç yazılmaz.</p>
@@ -142,7 +142,7 @@
       <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
         <div class="ozg-strip">
           <p class="ozg-tag">Servis içinde ne zaman? (varsayılan geliş profili)</p>
-          <p class="small">Tazeleme saatleri bir kuralla hesaplanır: önce miktarın yaklaşık %40’ı (tam birime yukarı yuvarlanır), kalanı yaklaşık beşte birlik partiler halinde; her parti, büfedeki miktarın yarım birime inmesinin beklendiği 15 dakikalık dilimin başından 15 dakika önce (servis başından önce olamaz). Tipik (medyan) bir talepte gerekmeyecek güvenlik payı “yedek (gerekirse)” olarak gösterilir. Geliş profili şimdilik varsayılandır (maç akşamı erkene kayar, maçtan sonra geç bir dalga gelir); pilotta kasa verisinden öğrenilecek. Biten tepsiyi buradan da <b>Bitti</b> olarak kaydedebilirsiniz (özgünlük 2).</p>
+          <p class="small">Tazeleme saatleri servisten önce tahmin edilir; tepsi boşalmadıkça tazelenmez, saatler yalnızca mutfağın hazırlığı içindir. Hesap bir kurala dayanır: önce miktarın yaklaşık %40’ı (tam birime yukarı yuvarlanır), kalanı yaklaşık beşte birlik partiler halinde; her parti, büfedeki miktarın yarım birime inmesinin beklendiği 15 dakikalık dilimin başından 15 dakika önce (servis başından önce olamaz). Tipik (medyan) bir talepte gerekmeyecek güvenlik payı “yedek (gerekirse)” olarak gösterilir. Geliş profili şimdilik varsayılandır (maç akşamı erkene kayar, maçtan sonra geç bir dalga gelir); pilotta kasa verisinden öğrenilecek. Biten tepsiyi buradan da <b>Bitti</b> olarak kaydedebilirsiniz (soru 2).</p>
         </div>
         <div class="live-head">
           <label class="slider wide">

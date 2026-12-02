@@ -40,7 +40,7 @@
       <p class="kicker" data-reveal>Bi’Düşünsen Bulursun 2026: Yapay zekâ ile sürdürülebilir geleceği tasarla</p>
       <h1 class="hero-title" data-split>Daha az pişir. Büfe yine de boş kalmasın.</h1>
       <p class="hero-lead" data-reveal><span data-product-name>TrayCast</span>, her şey dahil büfelerde her yemekten ne kadar pişirileceğini tahmin eden yapay zekâ.</p>
-      <p class="hero-problem" data-reveal>Üretim “büfe boş kalmasın” kaygısıyla şefin deneyimine göre planlandığında fazlası çöpe gidebilir. <span data-product-name>TrayCast</span> her yemek için miktarı ve tazeleme saatlerini önerir; şef, her yemek için kabul ettiği bitme riskini tek bir ayarla seçer.</p>
+      <p class="hero-problem" data-reveal>Üretim “büfe boş kalmasın” kaygısıyla şefin deneyimine göre planlandığında fazlası çöpe gidebilir. <span data-product-name>TrayCast</span> her yemek için miktarı ve servis boyunca gerekebilecek tazelemeyi servisten önce tahmin eder; şef, her yemek için kabul ettiği bitme riskini tek bir ayarla seçer.</p>
       <div class="hero-actions" data-reveal>
         <a class="btn btn-primary" href="demo.html"><span>Şefin ekranını deneyin</span></a>
         <a class="btn btn-ghost" href="#cozum"><span>Nasıl işler?</span></a>
@@ -108,13 +108,13 @@
       </li>
       <li data-reveal>
         <p class="step-when">Servis sırasında</p>
-        <h3>Servis içi tazeleme</h3>
-        <p>Misafir geliş profiline göre hangi tepsinin ne zaman tazeleneceği bir kuralla önerilir: az ve sık üretim. Tepsi biterse tek dokunuşla kaydedilir.</p>
+        <h3>Tükenmeyi kaydetme</h3>
+        <p>Tepsi boşalmadıkça bir şey değişmez; servisten önce tahmin edilen tazelemeler yalnızca mutfağın hazırlığı içindir. Tepsi biterse tek dokunuşla kaydedilir.</p>
       </li>
       <li data-reveal>
         <p class="step-when">Servis sonrası</p>
         <h3>Artanları ölçme</h3>
-        <p>Artanlar tartılır veya fotoğraflanır (ölçüm yöntemi karar aşamasında). Pilotta bu ölçümler modele geri dönecek; bu döngü henüz kurulmadı.</p>
+        <p>Artanlar mutfak tartısıyla tartılır; kamera kullanılmıyor, çünkü miktarı görüntüden kesin ölçmek zor. Pilotta bu ölçümler modele geri dönecek; bu döngü henüz kurulmadı.</p>
         <span class="pill">Pilotta</span>
       </li>
       <li data-reveal>
@@ -131,7 +131,7 @@
     <div class="split-note" data-reveal>
       <p><b>Ekran için ek donanım gerekmez:</b> otelin mevcut tableti veya telefonu yeter.</p>
       <div>
-        <p><b>Ama ölçüm gerekir:</b> artanlar mutfak terazisiyle ya da fotoğrafla ölçülecek; pilotta model de tasarruf hesabı da bu ölçümden beslenecek.</p>
+        <p><b>Ama ölçüm gerekir:</b> artanlar mutfak terazisiyle ölçülecek (terazi yoksa basit bir dijital terazi yeter); pilotta model de tasarruf hesabı da bu ölçümden beslenecek.</p>
         <details class="more">
           <summary>Prototipte ölçüm</summary>
           <p>Prototipte artanlar ±%3 tartı hatasıyla simüle edildi ama model ve rapor bu ölçümü kullanmıyor; tüketimin hatasız bilindiği varsayıldı.</p>
@@ -182,7 +182,7 @@
         <article class="story-step" data-step="3">
           <p class="step-when">Şefin ekranı</p>
           <h3>Miktar ve gerekçe</h3>
-          <p>Seçilen riske göre miktar, kuralla tazeleme saatleri ve kısa bir Türkçe gerekçe. Örneğin 29 Haziran 2024’teki Almanya–Danimarka maçı akşamı mercimek çorbası için:</p>
+          <p>Seçilen riske göre miktar, servis öncesi tazeleme tahmini ve kısa bir Türkçe gerekçe. Örneğin 29 Haziran 2024’teki Almanya–Danimarka maçı akşamı mercimek çorbası için:</p>
           <blockquote class="reason" data-type>568 misafir bekleniyor; bu yemeğin bu öğündeki talebi şimdiye kadar 100 misafir başına ortalama 8,6 kg (tükenen servisler düzeltilerek); sıcak hava (36 °C) talebi azaltıyor (ılık bir güne göre −%21).</blockquote>
           <details class="more"><summary>Hava etkisi ne zaman yazılır?</summary><p>Hava etkisi yalnızca büyükse ve yemek kataloğundaki beklenen yönle (ekip varsayımı) aynıysa yazılır; simüle edilen yemek talebi de aynı varsayımla üretildiği için bu süzgeç pilotta gerçek veriyle yeniden sınanmalı.</p></details>
         </article>
@@ -202,7 +202,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 data-reveal="mask">Şefin ekranını kendiniz deneyin</h2>
-      <p class="lead" data-reveal>Gün ve öğünü seçin, riski değiştirin, “bu akşam maç var” deyin: iki model tarayıcınızda anında yeniden hesaplar. Her yemek için miktar, aralık, tazeleme saati ve kısa bir Türkçe gerekçe.</p>
+      <p class="lead" data-reveal>Gün ve öğünü seçin, riski değiştirin, “bu akşam maç var” deyin: iki model tarayıcınızda anında yeniden hesaplar. Her yemek için miktar, aralık, tazeleme tahmini ve kısa bir Türkçe gerekçe.</p>
     </div>
     <div class="hero-actions" data-reveal>
       <a class="btn btn-primary" href="demo.html"><span>Şefin ekranını açın</span></a>
@@ -232,8 +232,8 @@
     <div class="team">
       <div class="team-card" data-reveal><h3>Proje lideri ve sözcü</h3><p class="muted">Proje yönetimi ve takvim, genel tasarım, şef görüşmeleri, jüri sunumu</p><p class="name">Samet DEMİR</p></div>
       <div class="team-card" data-reveal><h3>Veri ve model</h3><p class="muted">Tahmin modelleri, sentetik veri, geriye dönük test</p><p class="name">Ahmet Ali ULUKÖSE</p></div>
-      <div class="team-card" data-reveal><h3>Yazılım ve ürün</h3><p class="muted">Şef ekranı, ölçüm kaydı (tartı ve kamera), web demosu</p><p class="name">Hilal ELİKARA</p></div>
-      <div class="team-card" data-reveal><h3>Sürdürülebilir mutfak ve operasyon</h3><p class="muted">Mutfak süreçleri, ölçüm düzeni, CO₂ hesabı, mevzuat</p><p class="name">Emine Ceren ALPER</p></div>
+      <div class="team-card" data-reveal><h3>Yazılım ve ürün</h3><p class="muted">Şef ekranı, tartı kaydı, web demosu</p><p class="name">Hilal ELİKARA</p></div>
+      <div class="team-card" data-reveal><h3>Sürdürülebilir mutfak ve operasyon</h3><p class="muted">Atık hiyerarşisi, artanın hayvanlara yönlendirilmesi ve saha operasyonu</p><p class="name">Emine Ceren ALPER</p></div>
     </div>
   </div>
 </section>
